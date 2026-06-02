@@ -168,15 +168,16 @@ function App() {
   };
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div className="max-w-[600px] mx-auto p-[10px] box-border">
 
       {/* 🔹 หน้าแรก: เลือกประเภทการลงทะเบียน */}
       {role === null && (
-        <div>
-          <h2>ลงทะเบียนเข้าร่วมงาน</h2>
-          <button type="button" onClick={() => { setRole('student'); setStudentErrors({}); }}>นักเรียน</button>
-          <br /><br />
-          <button type="button" onClick={() => { setRole('parent'); setParentErrors({}); }}>ผู้ปกครอง</button>
+        <div className="text-center max-w-[480px] mx-auto my-[60px] px-5">
+          <h2 className="text-3xl font-semibold mb-10 text-[var(--text-h)]">ลงทะเบียนเข้าร่วมงาน</h2>
+          <div className="flex flex-col gap-5">
+            <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('student'); setStudentErrors({}); }}>นักเรียน</button>
+            <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('parent'); setParentErrors({}); }}>ผู้ปกครอง</button>
+          </div>
         </div>
       )}
 
@@ -188,109 +189,176 @@ function App() {
       {/* 🔹 ฟอร์มสำหรับนักเรียน */}
       {role === 'student' && (
         <div>
-          <button type="button" onClick={() => { setRole(null); setStudentErrors({}); }}>ย้อนกลับ</button>
-          <h2>ลงทะเบียนสำหรับนักเรียน</h2>
-          <form onSubmit={handleStudentSubmit}>
+          <button type="button" className="bg-transparent border border-[var(--border)] text-[var(--text)] py-2 px-[18px] rounded-lg cursor-pointer font-medium text-[15px] transition-all hover:bg-[var(--code-bg)] hover:text-[var(--text-h)] hover:border-[var(--text)] mb-5" onClick={() => { setRole(null); setStudentErrors({}); }}>ย้อนกลับ</button>
+          <h2 className="text-center text-3xl font-semibold mb-8 text-[var(--text-h)]">ลงทะเบียนสำหรับนักเรียน</h2>
+          <form className="flex flex-col" onSubmit={handleStudentSubmit}>
             {/* เบอร์โทรศัพท์ */}
-            <div>
-              <label>เบอร์โทรศัพท์: </label>
-              <input type="text" name="phone" value={studentFormData.phone} onChange={handleStudentChange} />
-              {studentErrors.phone && <span style={{ color: 'red' }}> *{studentErrors.phone}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">เบอร์โทรศัพท์ :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <input type="text" name="phone" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.phone} onChange={handleStudentChange} />
+                {studentErrors.phone && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.phone}</div>}
+              </div>
             </div>
 
             {/* คำนำหน้า */}
-            <div>
-              <label>คำนำหน้า: </label>
-              <input type="radio" name="title" value="นาย" checked={studentFormData.title === 'นาย'} onChange={handleStudentChange} /> นาย
-              <input type="radio" name="title" value="นางสาว" checked={studentFormData.title === 'นางสาว'} onChange={handleStudentChange} /> นางสาว
-              <input type="radio" name="title" value="ด.ช." checked={studentFormData.title === 'ด.ช.'} onChange={handleStudentChange} /> ด.ช.
-              <input type="radio" name="title" value="ด.ญ." checked={studentFormData.title === 'ด.ญ.'} onChange={handleStudentChange} /> ด.ญ.
-              {studentErrors.title && <span style={{ color: 'red' }}> *{studentErrors.title}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">คำนำหน้า :</label>
+              <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="นาย" checked={studentFormData.title === 'นาย'} onChange={handleStudentChange} /> นาย
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="นางสาว" checked={studentFormData.title === 'นางสาว'} onChange={handleStudentChange} /> นางสาว
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ด.ช." checked={studentFormData.title === 'ด.ช.'} onChange={handleStudentChange} /> ด.ช.
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ด.ญ." checked={studentFormData.title === 'ด.ญ.'} onChange={handleStudentChange} /> ด.ญ.
+                </label>
+                {studentErrors.title && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.title}</div>}
+              </div>
             </div>
 
             {/* ชื่อ-นามสกุลไทย */}
-            <div>
-              <label>ชื่อ-นามสกุลไทย: </label>
-              <input type="text" name="fullname_th" value={studentFormData.fullname_th} onChange={handleStudentChange} />
-              {studentErrors.fullname_th && <span style={{ color: 'red' }}> *{studentErrors.fullname_th}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">ชื่อ-นามสกุลไทย :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <input type="text" name="fullname_th" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.fullname_th} onChange={handleStudentChange} />
+                {studentErrors.fullname_th && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.fullname_th}</div>}
+              </div>
             </div>
 
             {/* ชื่อ-นามสกุลอังกฤษ */}
-            <div>
-              <label>ชื่อ-นามสกุลอังกฤษ: </label>
-              <input type="text" name="fullname_en" value={studentFormData.fullname_en} onChange={handleStudentChange} />
-              {studentErrors.fullname_en && <span style={{ color: 'red' }}> *{studentErrors.fullname_en}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">ชื่อ-นามสกุลอังกฤษ :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <input type="text" name="fullname_en" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.fullname_en} onChange={handleStudentChange} />
+                {studentErrors.fullname_en && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.fullname_en}</div>}
+              </div>
             </div>
 
             {/* ระดับชั้น */}
-            <div>
-              <label>ระดับชั้น: </label>
-              <input type="radio" name="education_level" value="ม.ต้น" checked={studentFormData.education_level === 'ม.ต้น'} onChange={handleStudentChange} /> ม.ต้น
-              <input type="radio" name="education_level" value="ม.4" checked={studentFormData.education_level === 'ม.4'} onChange={handleStudentChange} /> ม.4
-              <input type="radio" name="education_level" value="ม.5" checked={studentFormData.education_level === 'ม.5'} onChange={handleStudentChange} /> ม.5
-              <input type="radio" name="education_level" value="ม.6" checked={studentFormData.education_level === 'ม.6'} onChange={handleStudentChange} /> ม.6
-              <br />
-              <input type="radio" name="education_level" value="อื่นๆ" checked={studentFormData.education_level === 'อื่นๆ'} onChange={handleStudentChange} /> อื่นๆ
-              <input type="text" name="other_education" value={studentFormData.other_education} onChange={handleStudentChange} placeholder="ระบุระดับชั้น" />
-              {studentErrors.education_level && <span style={{ color: 'red' }}> *{studentErrors.education_level}</span>}
-              {studentErrors.other_education && <span style={{ color: 'red' }}> *{studentErrors.other_education}</span>}
+            <div className="flex items-start mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">ระดับชั้น :</label>
+              <div className="flex flex-col gap-3 flex-1">
+                <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="education_level" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ม.ต้น" checked={studentFormData.education_level === 'ม.ต้น'} onChange={handleStudentChange} /> ม.ต้น
+                  </label>
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="education_level" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ม.4" checked={studentFormData.education_level === 'ม.4'} onChange={handleStudentChange} /> ม.4
+                  </label>
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="education_level" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ม.5" checked={studentFormData.education_level === 'ม.5'} onChange={handleStudentChange} /> ม.5
+                  </label>
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="education_level" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ม.6" checked={studentFormData.education_level === 'ม.6'} onChange={handleStudentChange} /> ม.6
+                  </label>
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="education_level" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="อื่นๆ" checked={studentFormData.education_level === 'อื่นๆ'} onChange={handleStudentChange} /> อื่นๆ
+                  </label>
+                  <input type="text" name="other_education" className="flex-1 px-4 py-2.5 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797]" value={studentFormData.other_education} onChange={handleStudentChange} placeholder="ระบุระดับชั้น" />
+                </div>
+                {studentErrors.education_level && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.education_level}</div>}
+                {studentErrors.other_education && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.other_education}</div>}
+              </div>
             </div>
 
             {/* โรงเรียน */}
-            <div>
-              <label>โรงเรียน: </label>
-              <input type="text" name="school_name" value={studentFormData.school_name} onChange={handleStudentChange} />
-              {studentErrors.school_name && <span style={{ color: 'red' }}> *{studentErrors.school_name}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">โรงเรียน :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <input type="text" name="school_name" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.school_name} onChange={handleStudentChange} />
+                {studentErrors.school_name && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.school_name}</div>}
+              </div>
             </div>
 
             {/* จังหวัด */}
-            <div>
-              <label>จังหวัด: </label>
-              <select name="province" value={studentFormData.province} onChange={handleStudentChange}>
-                <option value="">-- กรุณาเลือกจังหวัด --</option>
-                {provinces.map((province, index) => (
-                  <option key={index} value={province}>
-                    {province}
-                  </option>
-                ))}
-              </select>
-              {studentErrors.province && <span style={{ color: 'red' }}> *{studentErrors.province}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">จังหวัด :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <select name="province" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.province} onChange={handleStudentChange}>
+                  <option value="">-- กรุณาเลือกจังหวัด --</option>
+                  {provinces.map((province, index) => (
+                    <option key={index} value={province}>
+                      {province}
+                    </option>
+                  ))}
+                </select>
+                {studentErrors.province && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.province}</div>}
+              </div>
             </div>
 
             {/* หลักสูตรที่สนใจ */}
-            <div>
-              <label>ท่านสนใจเข้าศึกษาในหลักสูตรใด: </label><br />
-              <input type="radio" name="program_interest" value="แพทยศาสตรบัณฑิต" checked={studentFormData.program_interest === 'แพทยศาสตรบัณฑิต'} onChange={handleStudentChange} /> แพทยศาสตรบัณฑิต<br />
-              <input type="radio" name="program_interest" value="แพทย์แผนไทยประยุกต์บัณฑิต" checked={studentFormData.program_interest === 'แพทย์แผนไทยประยุกต์บัณฑิต'} onChange={handleStudentChange} /> แพทย์แผนไทยประยุกต์บัณฑิต<br />
-              <input type="radio" name="program_interest" value="วิทยาศาสตรบัณฑิต สาขากายอุปกรณ์" checked={studentFormData.program_interest === 'วิทยาศาสตรบัณฑิต สาขากายอุปกรณ์'} onChange={handleStudentChange} /> วิทยาศาสตรบัณฑิต สาขากายอุปกรณ์<br />
-              <input type="radio" name="program_interest" value="เทคโนโลยีบัณฑิต สาขาวิชาเทคโนโลยีการศึกษาแพทยศาสตร์" checked={studentFormData.program_interest === 'เทคโนโลยีบัณฑิต สาขาวิชาเทคโนโลยีการศึกษาแพทยศาสตร์'} onChange={handleStudentChange} /> เทคโนโลยีบัณฑิต สาขาวิชาเทคโนโลยีการศึกษาแพทยศาสตร์<br />
-              <input type="radio" name="program_interest" value="ประกาศนียบัตรผู้ช่วยพยาบาล" checked={studentFormData.program_interest === 'ประกาศนียบัตรผู้ช่วยพยาบาล'} onChange={handleStudentChange} /> ประกาศนียบัตรผู้ช่วยพยาบาล<br />
-              <input type="radio" name="program_interest" value="ไม่แน่ใจ" checked={studentFormData.program_interest === 'ไม่แน่ใจ'} onChange={handleStudentChange} /> ไม่แน่ใจ<br />
-              {studentErrors.program_interest && <span style={{ color: 'red' }}> *{studentErrors.program_interest}</span>}
+            <div className="flex flex-col mb-7">
+              <label className="font-semibold text-[16.5px] text-[var(--text-h)] mb-4 text-left">ท่านสนใจเข้าศึกษาในหลักสูตรใด :</label>
+              <div className="flex flex-col gap-3.5">
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="program_interest" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="แพทยศาสตรบัณฑิต" checked={studentFormData.program_interest === 'แพทยศาสตรบัณฑิต'} onChange={handleStudentChange} /> แพทยศาสตรบัณฑิต
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="program_interest" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="แพทย์แผนไทยประยุกต์บัณฑิต" checked={studentFormData.program_interest === 'แพทย์แผนไทยประยุกต์บัณฑิต'} onChange={handleStudentChange} /> แพทย์แผนไทยประยุกต์บัณฑิต
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="program_interest" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="วิทยาศาสตรบัณฑิต สาขากายอุปกรณ์" checked={studentFormData.program_interest === 'วิทยาศาสตรบัณฑิต สาขากายอุปกรณ์'} onChange={handleStudentChange} /> วิทยาศาสตรบัณฑิต สาขากายอุปกรณ์
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="program_interest" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="เทคโนโลยีบัณฑิต สาขาวิชาเทคโนโลยีการศึกษาแพทยศาสตร์" checked={studentFormData.program_interest === 'เทคโนโลยีบัณฑิต สาขาวิชาเทคโนโลยีการศึกษาแพทยศาสตร์'} onChange={handleStudentChange} /> เทคโนโลยีบัณฑิต สาขาวิชาเทคโนโลยีการศึกษาแพทยศาสตร์
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="program_interest" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ประกาศนียบัตรผู้ช่วยพยาบาล" checked={studentFormData.program_interest === 'ประกาศนียบัตรผู้ช่วยพยาบาล'} onChange={handleStudentChange} /> ประกาศนียบัตรผู้ช่วยพยาบาล
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="program_interest" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ไม่แน่ใจ" checked={studentFormData.program_interest === 'ไม่แน่ใจ'} onChange={handleStudentChange} /> ไม่แน่ใจ
+                </label>
+                {studentErrors.program_interest && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.program_interest}</div>}
+              </div>
             </div>
 
             {/* เคยมางานหรือไม่ */}
-            <div>
-              <label>ท่านเคยมางาน SIRIRAJ OPEN HOUSE หรือไม่: </label>
-              <input type="radio" name="attended_before" value="เคย" checked={studentFormData.attended_before === 'เคย'} onChange={handleStudentChange} /> เคย
-              <input type="radio" name="attended_before" value="ไม่เคย" checked={studentFormData.attended_before === 'ไม่เคย'} onChange={handleStudentChange} /> ไม่เคย
-              {studentErrors.attended_before && <span style={{ color: 'red' }}> *{studentErrors.attended_before}</span>}
+            <div className="flex flex-col mb-7">
+              <label className="font-semibold text-[16.5px] text-[var(--text-h)] mb-4 text-left">ท่านเคยมางาน SIRIRAJ OPEN HOUSE หรือไม่ :</label>
+              <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="attended_before" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="เคย" checked={studentFormData.attended_before === 'เคย'} onChange={handleStudentChange} /> เคย
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="attended_before" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ไม่เคย" checked={studentFormData.attended_before === 'ไม่เคย'} onChange={handleStudentChange} /> ไม่เคย
+                </label>
+                {studentErrors.attended_before && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.attended_before}</div>}
+              </div>
             </div>
 
             {/* ช่องทางที่ได้รับข่าวสาร */}
-            <div>
-              <label>ท่านได้รับข่าวสารงาน SIRIRAJ OPEN HOUSE จากที่ใด: </label>
-              <input type="radio" name="source_channel" value="INSTAGRAM" checked={studentFormData.source_channel === 'INSTAGRAM'} onChange={handleStudentChange} /> INSTAGRAM
-              <input type="radio" name="source_channel" value="FACEBOOK" checked={studentFormData.source_channel === 'FACEBOOK'} onChange={handleStudentChange} /> FACEBOOK
-              <input type="radio" name="source_channel" value="WEBSITE" checked={studentFormData.source_channel === 'WEBSITE'} onChange={handleStudentChange} /> WEBSITE
-              <br />
-              <input type="radio" name="source_channel" value="อื่นๆ" checked={studentFormData.source_channel === 'อื่นๆ'} onChange={handleStudentChange} /> อื่นๆ
-              <input type="text" name="other_source" value={studentFormData.other_source} onChange={handleStudentChange} placeholder="ระบุช่องทางอื่นๆ" />
-              {studentErrors.source_channel && <span style={{ color: 'red' }}> *{studentErrors.source_channel}</span>}
+            <div className="flex flex-col mb-7">
+              <label className="font-semibold text-[16.5px] text-[var(--text-h)] mb-4 text-left">ท่านได้รับข่าวสารงาน SIRIRAJ OPEN HOUSE จากที่ใด :</label>
+              <div className="flex flex-col gap-3 flex-1">
+                <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="INSTAGRAM" checked={studentFormData.source_channel === 'INSTAGRAM'} onChange={handleStudentChange} /> INSTAGRAM
+                  </label>
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="FACEBOOK" checked={studentFormData.source_channel === 'FACEBOOK'} onChange={handleStudentChange} /> FACEBOOK
+                  </label>
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="WEBSITE" checked={studentFormData.source_channel === 'WEBSITE'} onChange={handleStudentChange} /> WEBSITE
+                  </label>
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="อื่นๆ" checked={studentFormData.source_channel === 'อื่นๆ'} onChange={handleStudentChange} /> อื่นๆ
+                  </label>
+                  <input type="text" name="other_source" className="flex-1 px-4 py-2.5 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797]" value={studentFormData.other_source} onChange={handleStudentChange} placeholder="ระบุช่องทางอื่นๆ" />
+                </div>
+                {studentErrors.source_channel && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.source_channel}</div>}
+              </div>
             </div>
 
-            <br />
-            <button type="submit">ลงทะเบียน</button>
+            <button type="submit" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-3.5 px-7 text-[16.5px] font-semibold rounded-[10px] cursor-pointer w-full shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-1px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)] mt-5">ลงทะเบียน</button>
           </form>
         </div>
       )}
@@ -298,75 +366,109 @@ function App() {
       {/* 🔹 ฟอร์มสำหรับผู้ปกครอง */}
       {role === 'parent' && (
         <div>
-          <button type="button" onClick={() => { setRole(null); setParentErrors({}); }}>ย้อนกลับ</button>
-          <h2>ลงทะเบียนสำหรับผู้ปกครอง</h2>
-          <form onSubmit={handleParentSubmit}>
+          <button type="button" className="bg-transparent border border-[var(--border)] text-[var(--text)] py-2 px-[18px] rounded-lg cursor-pointer font-medium text-[15px] transition-all hover:bg-[var(--code-bg)] hover:text-[var(--text-h)] hover:border-[var(--text)] mb-5" onClick={() => { setRole(null); setParentErrors({}); }}>ย้อนกลับ</button>
+          <h2 className="text-center text-3xl font-semibold mb-8 text-[var(--text-h)]">ลงทะเบียนสำหรับผู้ปกครอง</h2>
+          <form className="flex flex-col" onSubmit={handleParentSubmit}>
             {/* อีเมล */}
-            <div>
-              <label>อีเมล: </label>
-              <input type="email" name="email" value={parentFormData.email} onChange={handleParentChange} />
-              {parentErrors.email && <span style={{ color: 'red' }}> *{parentErrors.email}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">อีเมล :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <input type="email" name="email" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={parentFormData.email} onChange={handleParentChange} />
+                {parentErrors.email && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.email}</div>}
+              </div>
             </div>
 
             {/* คำนำหน้า */}
-            <div>
-              <label>คำนำหน้า: </label>
-              <input type="radio" name="title" value="นาย" checked={parentFormData.title === 'นาย'} onChange={handleParentChange} /> นาย
-              <input type="radio" name="title" value="นาง" checked={parentFormData.title === 'นาง'} onChange={handleParentChange} /> นาง
-              <input type="radio" name="title" value="นางสาว" checked={parentFormData.title === 'นางสาว'} onChange={handleParentChange} /> นางสาว
-              {parentErrors.title && <span style={{ color: 'red' }}> *{parentErrors.title}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">คำนำหน้า :</label>
+              <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="นาย" checked={parentFormData.title === 'นาย'} onChange={handleParentChange} /> นาย
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="นาง" checked={parentFormData.title === 'นาง'} onChange={handleParentChange} /> นาง
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="นางสาว" checked={parentFormData.title === 'นางสาว'} onChange={handleParentChange} /> นางสาว
+                </label>
+                {parentErrors.title && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.title}</div>}
+              </div>
             </div>
 
             {/* ชื่อจริง */}
-            <div>
-              <label>ชื่อจริง: </label>
-              <input type="text" name="firstname" value={parentFormData.firstname} onChange={handleParentChange} />
-              {parentErrors.firstname && <span style={{ color: 'red' }}> *{parentErrors.firstname}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">ชื่อจริง :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <input type="text" name="firstname" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={parentFormData.firstname} onChange={handleParentChange} />
+                {parentErrors.firstname && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.firstname}</div>}
+              </div>
             </div>
 
             {/* นามสกุล */}
-            <div>
-              <label>นามสกุล: </label>
-              <input type="text" name="lastname" value={parentFormData.lastname} onChange={handleParentChange} />
-              {parentErrors.lastname && <span style={{ color: 'red' }}> *{parentErrors.lastname}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">นามสกุล :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <input type="text" name="lastname" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={parentFormData.lastname} onChange={handleParentChange} />
+                {parentErrors.lastname && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.lastname}</div>}
+              </div>
             </div>
 
             {/* จังหวัด */}
-            <div>
-              <label>จังหวัด: </label>
-              <select name="province" value={parentFormData.province} onChange={handleParentChange}>
-                <option value="">-- กรุณาเลือกจังหวัด --</option>
-                {provinces.map((province, index) => (
-                  <option key={index} value={province}>
-                    {province}
-                  </option>
-                ))}
-              </select>
-              {parentErrors.province && <span style={{ color: 'red' }}> *{parentErrors.province}</span>}
+            <div className="flex items-center mb-6 gap-4 flex-wrap">
+              <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">จังหวัด :</label>
+              <div className="flex-1 min-w-[250px] flex flex-col">
+                <select name="province" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={parentFormData.province} onChange={handleParentChange}>
+                  <option value="">-- กรุณาเลือกจังหวัด --</option>
+                  {provinces.map((province, index) => (
+                    <option key={index} value={province}>
+                      {province}
+                    </option>
+                  ))}
+                </select>
+                {parentErrors.province && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.province}</div>}
+              </div>
             </div>
 
             {/* เคยมางานหรือไม่ */}
-            <div>
-              <label>ท่านเคยมางาน SIRIRAJ OPEN HOUSE หรือไม่: </label>
-              <input type="radio" name="attended_before" value="เคย" checked={parentFormData.attended_before === 'เคย'} onChange={handleParentChange} /> เคย
-              <input type="radio" name="attended_before" value="ไม่เคย" checked={parentFormData.attended_before === 'ไม่เคย'} onChange={handleParentChange} /> ไม่เคย
-              {parentErrors.attended_before && <span style={{ color: 'red' }}> *{parentErrors.attended_before}</span>}
+            <div className="flex flex-col mb-7">
+              <label className="font-semibold text-[16.5px] text-[var(--text-h)] mb-4 text-left">ท่านเคยมางาน SIRIRAJ OPEN HOUSE หรือไม่ :</label>
+              <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="attended_before" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="เคย" checked={parentFormData.attended_before === 'เคย'} onChange={handleParentChange} /> เคย
+                </label>
+                <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                  <input type="radio" name="attended_before" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ไม่เคย" checked={parentFormData.attended_before === 'ไม่เคย'} onChange={handleParentChange} /> ไม่เคย
+                </label>
+                {parentErrors.attended_before && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.attended_before}</div>}
+              </div>
             </div>
 
             {/* ช่องทางที่ได้รับข่าวสาร */}
-            <div>
-              <label>ท่านได้รับข่าวสารงาน SIRIRAJ OPEN HOUSE จากที่ใด: </label>
-              <input type="radio" name="source_channel" value="INSTAGRAM" checked={parentFormData.source_channel === 'INSTAGRAM'} onChange={handleParentChange} /> INSTAGRAM
-              <input type="radio" name="source_channel" value="FACEBOOK" checked={parentFormData.source_channel === 'FACEBOOK'} onChange={handleParentChange} /> FACEBOOK
-              <input type="radio" name="source_channel" value="WEBSITE" checked={parentFormData.source_channel === 'WEBSITE'} onChange={handleParentChange} /> WEBSITE
-              <br></br>
-              <input type="radio" name="source_channel" value="อื่นๆ" checked={parentFormData.source_channel === 'อื่นๆ'} onChange={handleParentChange} /> อื่นๆ
-              <input type="text" name="other_source" value={parentFormData.other_source} onChange={handleParentChange} placeholder="ระบุช่องทางอื่นๆ" />
-              {parentErrors.source_channel && <span style={{ color: 'red' }}> *{parentErrors.source_channel}</span>}
+            <div className="flex flex-col mb-7">
+              <label className="font-semibold text-[16.5px] text-[var(--text-h)] mb-4 text-left">ท่านได้รับข่าวสารงาน SIRIRAJ OPEN HOUSE จากที่ใด :</label>
+              <div className="flex flex-col gap-3 flex-1">
+                <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="INSTAGRAM" checked={parentFormData.source_channel === 'INSTAGRAM'} onChange={handleParentChange} /> INSTAGRAM
+                  </label>
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="FACEBOOK" checked={parentFormData.source_channel === 'FACEBOOK'} onChange={handleParentChange} /> FACEBOOK
+                  </label>
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="WEBSITE" checked={parentFormData.source_channel === 'WEBSITE'} onChange={handleParentChange} /> WEBSITE
+                  </label>
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
+                    <input type="radio" name="source_channel" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="อื่นๆ" checked={parentFormData.source_channel === 'อื่นๆ'} onChange={handleParentChange} /> อื่นๆ
+                  </label>
+                  <input type="text" name="other_source" className="flex-1 px-4 py-2.5 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797]" value={parentFormData.other_source} onChange={handleParentChange} placeholder="ระบุช่องทางอื่นๆ" />
+                </div>
+                {parentErrors.source_channel && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.source_channel}</div>}
+              </div>
             </div>
 
-            <br />
-            <button type="submit">ลงทะเบียน</button>
+            <button type="submit" className="btn-submit">ลงทะเบียน</button>
           </form>
         </div>
       )}

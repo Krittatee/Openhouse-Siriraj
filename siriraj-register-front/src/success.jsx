@@ -2,68 +2,22 @@ import React from 'react';
 
 function SuccessPage({ onGoBack }) {
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '60vh',
-      textAlign: 'center',
-      padding: '20px',
-      fontFamily: 'var(--sans)'
-    }}>
+    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-5 font-sans">
       {/* วงกลมเครื่องหมายถูกสีเขียวแบบ Premium */}
-      <div style={{
-        width: '90px',
-        height: '90px',
-        borderRadius: '50%',
-        backgroundColor: '#e6f4ea',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginBottom: '24px',
-        color: '#137333',
-        boxShadow: '0 4px 10px rgba(19, 115, 51, 0.15)'
-      }}>
+      <div className="w-[90px] h-[90px] rounded-full bg-[#e6f4ea] flex items-center justify-center mb-6 text-[#137333] shadow-[0_4px_10px_rgba(19,115,51,0.15)]">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="20 6 9 17 4 12" />
         </svg>
       </div>
 
-      <h2 style={{
-        fontSize: '28px',
-        color: 'var(--text-h)',
-        marginBottom: '12px',
-        fontWeight: '600'
-      }}>
+      <h2 className="text-3xl font-semibold text-[var(--text-h)] mb-8">
         ลงทะเบียนสำเร็จเรียบร้อย!
       </h2>
-
-     
 
       <button
         type="button"
         onClick={onGoBack}
-        style={{
-          padding: '12px 28px',
-          fontSize: '16px',
-          fontWeight: '500',
-          color: '#fff',
-          backgroundColor: '#0A3797',
-          border: 'none',
-          borderRadius: '8px',
-          cursor: 'pointer',
-          boxShadow: 'var(--shadow)',
-          transition: 'all 0.2s ease-in-out',
-        }}
-        onMouseOver={(e) => {
-          e.currentTarget.style.opacity = '0.9';
-          e.currentTarget.style.transform = 'translateY(-2px)';
-        }}
-        onMouseOut={(e) => {
-          e.currentTarget.style.opacity = '1';
-          e.currentTarget.style.transform = 'translateY(0)';
-        }}
+        className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-3 px-7 text-base font-medium rounded-lg cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)] hover:opacity-90"
       >
         กลับไปหน้าเลือกประเภทการลงทะเบียน
       </button>
