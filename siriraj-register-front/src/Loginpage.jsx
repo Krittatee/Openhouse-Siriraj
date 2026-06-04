@@ -75,20 +75,22 @@ function LoginPage({ onGoBack }) {
   // 🔹 ส่วนที่ 1: หน้าเลือกประเภทเข้าสู่ระบบ (นักเรียน หรือ ผู้ปกครอง)
   if (!role) {
     return (
-       <div className="text-center max-w-[480px] mx-auto my-[60px] px-5">
-              <h2 className="text-3xl font-semibold mb-10 text-[var(--text-h)]">เข้าสู่ระบบ</h2>
-              <div className="flex flex-col gap-5">
-                <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('student'); }}>นักเรียน</button>
-                <button type="button" className="bg-[#52B742] hover:bg-[#509E44] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('parent'); }}>ผู้ปกครอง</button>
-              </div>
-              <button
-                type="button"
-                className="mt-10 text-gray-500 hover:text-gray-700 underline cursor-pointer border-none bg-transparent"
-                onClick={onGoBack}
-              >
-                กลับสู่หน้าหลัก
-              </button>
-            </div>
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[#3b6fc4] w-full p-6 select-none">
+        <div className="w-full max-w-[420px] bg-[#D4DFFA] rounded-[32px] py-16 px-8 flex flex-col items-center gap-8 shadow-xl">
+          <h2 className="text-2xl font-bold text-[#0A3797] text-center mb-2">เข้าสู่ระบบ</h2>
+          <div className="flex flex-col gap-5 w-full items-center">
+            <button type="button" className="w-full max-w-[280px] bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-full cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('student'); }}>นักเรียน</button>
+            <button type="button" className="bg-[#52B742] hover:bg-[#509E44] text-white border-none py-4 px-8 text-lg font-semibold rounded-full cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)] w-full max-w-[280px]" onClick={() => { setRole('parent'); }}>ผู้ปกครอง</button>
+          </div>
+          <button
+            type="button"
+            className="w-full max-w-[280px] bg-[#E942A6] hover:bg-[#d83597] text-white text-xl font-medium py-3.5 px-6 rounded-full transition-all duration-200 shadow-md cursor-pointer border-none outline-none transform hover:scale-[1.03] active:scale-[0.98]"
+            onClick={onGoBack}
+          >
+            กลับสู่หน้าหลัก
+          </button>
+        </div>
+      </div>
     );
   }
 
@@ -99,7 +101,7 @@ function LoginPage({ onGoBack }) {
     const qrData = isStudent ? `student:${user.phone}` : `parent:${user.email}`;
 
     return (
-      <div className="flex flex-col items-center justify-center min-h-[85vh] bg-[#3b6fc4] w-full rounded-3xl p-6 shadow-2xl text-black select-none">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[#3b6fc4] w-full p-6 text-black select-none">
         <div className="w-full max-w-[420px] bg-white rounded-[32px] p-8 shadow-xl flex flex-col items-center min-h-[500px]">
           
           <h2 className="text-xl font-bold text-[#0A3797] text-center mb-1">QR CODE ร่วมกิจกรรม</h2>
@@ -143,7 +145,7 @@ function LoginPage({ onGoBack }) {
   // 🔹 ส่วนที่ 2: หน้ากรอกข้อมูลล็อกอิน (เบอร์โทร หรือ อีเมล) ตามบทบาทที่เลือก
   const isStudent = role === 'student';
   return (
-    <div className="flex flex-col items-center justify-center min-h-[85vh] bg-[#3b6fc4] w-full rounded-3xl p-6 shadow-2xl select-none">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-[#3b6fc4] w-full p-6 select-none">
       <form onSubmit={handleLogin} className="w-full max-w-[420px] flex flex-col items-center gap-6">
         
         {/* ฟิลด์กรอกข้อมูล */}

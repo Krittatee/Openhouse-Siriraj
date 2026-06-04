@@ -174,7 +174,7 @@ function App() {
   };
 
   return (
-    <div className="max-w-[600px] mx-auto p-[10px] pb-48 box-border">
+    <div className="w-full min-h-screen box-border">
 
       {/* 🔹 หน้าแรกสุด: Homepage */}
       {view === 'homepage' && (
@@ -192,7 +192,7 @@ function App() {
 
       {/* 🔹 หน้าแสดงรายละเอียดกิจกรรม */}
       {view === 'details' && (
-        <div className="flex flex-col items-center justify-center min-h-[85vh] bg-[#3b6fc4] w-full rounded-[32px] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.15)] text-black select-none">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-[#3b6fc4] w-full p-6 text-black select-none">
           <div className="w-full max-w-[420px] bg-white rounded-[32px] p-8 shadow-xl flex flex-col min-h-[400px]">
             <h2 className="text-2xl font-bold text-[#0A3797] mb-6 text-center">รายละเอียดภายในงาน</h2>
             <div className="text-base text-gray-700 leading-relaxed mb-8 flex-grow">
@@ -218,7 +218,7 @@ function App() {
 
       {/* 🔹 ส่วนการลงทะเบียน */}
       {view === 'register' && (
-        <>
+        <div className="max-w-[600px] mx-auto p-[10px] pb-48 box-border">
           {/* หน้าแรก: เลือกประเภทการลงทะเบียน */}
           {role === null && (
             <div className="text-center max-w-[480px] mx-auto my-[60px] px-5">
@@ -528,7 +528,7 @@ function App() {
           </form>
         </div>
       )}
-      </>
+      </div>
       )}
 
     </div>
