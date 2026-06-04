@@ -111,3 +111,9 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* Force validation error text to be red */
+.text-red-600 {
+  color: #dc2626 !important;
+}
+

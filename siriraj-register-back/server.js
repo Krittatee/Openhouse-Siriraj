@@ -6,17 +6,25 @@ const app = express();
 app.use(cors());
 app.use(express.json()); // 👈 สำคัญมาก: บังคับให้ Server อ่าน JSON body ที่ส่งมาจาก React ได้
 
-// เชื่อมต่อฐานข้อมูล XAMPP
-const db = mysql.createConnection({
+// เชื่อมต่อฐานข้อมูล XAMPP ด้วย Pool เพื่อป้องกันปัญหา Connection Lost (PROTOCOL_CONNECTION_LOST)
+const db = mysql.createPool({
     host: 'localhost',
     user: 'root',
     password: '',
-    database: 'siriraj_openhouse'
+    database: 'siriraj_openhouse',
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
-db.connect((err) => {
-    if (err) console.error('MySQL Connection Error:', err);
-    else console.log('เชื่อมต่อ MySQL สำเร็จเเล้วบน XAMPP');
+// ตรวจสอบความถูกต้องของการเชื่อมต่อ
+db.getConnection((err, connection) => {
+    if (err) {
+        console.error('MySQL Connection Error:', err);
+    } else {
+        console.log('เชื่อมต่อ MySQL สำเร็จเเล้วบน XAMPP (ใช้ Connection Pool)');
+        connection.release();
+    }
 });
 
 // 🔹 Route 1: สำหรับรับข้อมูล "นักศึกษา" ลงตาราง registrations

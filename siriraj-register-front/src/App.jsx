@@ -168,7 +168,7 @@ function App() {
   };
 
   return (
-    <div className="max-w-[600px] mx-auto p-[10px] box-border">
+    <div className="max-w-[600px] mx-auto p-[10px] pb-48 box-border">
 
       {/* 🔹 หน้าแรก: เลือกประเภทการลงทะเบียน */}
       {role === null && (
@@ -176,7 +176,7 @@ function App() {
           <h2 className="text-3xl font-semibold mb-10 text-[var(--text-h)]">ลงทะเบียนเข้าร่วมงาน</h2>
           <div className="flex flex-col gap-5">
             <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('student'); setStudentErrors({}); }}>นักเรียน</button>
-            <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('parent'); setParentErrors({}); }}>ผู้ปกครอง</button>
+            <button type="button" className="bg-[#52B742] hover:bg-[#509E44] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('parent'); setParentErrors({}); }}>ผู้ปกครอง</button>
           </div>
         </div>
       )}
@@ -197,7 +197,7 @@ function App() {
               <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">เบอร์โทรศัพท์ :</label>
               <div className="flex-1 min-w-[250px] flex flex-col">
                 <input type="text" name="phone" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.phone} onChange={handleStudentChange} />
-                {studentErrors.phone && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.phone}</div>}
+                {studentErrors.phone && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.phone}</div>}
               </div>
             </div>
 
@@ -217,7 +217,7 @@ function App() {
                 <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
                   <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ด.ญ." checked={studentFormData.title === 'ด.ญ.'} onChange={handleStudentChange} /> ด.ญ.
                 </label>
-                {studentErrors.title && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.title}</div>}
+                {studentErrors.title && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.title}</div>}
               </div>
             </div>
 
@@ -226,7 +226,7 @@ function App() {
               <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">ชื่อ-นามสกุลไทย :</label>
               <div className="flex-1 min-w-[250px] flex flex-col">
                 <input type="text" name="fullname_th" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.fullname_th} onChange={handleStudentChange} />
-                {studentErrors.fullname_th && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.fullname_th}</div>}
+                {studentErrors.fullname_th && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.fullname_th}</div>}
               </div>
             </div>
 
@@ -235,7 +235,7 @@ function App() {
               <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">ชื่อ-นามสกุลอังกฤษ :</label>
               <div className="flex-1 min-w-[250px] flex flex-col">
                 <input type="text" name="fullname_en" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.fullname_en} onChange={handleStudentChange} />
-                {studentErrors.fullname_en && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.fullname_en}</div>}
+                {studentErrors.fullname_en && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.fullname_en}</div>}
               </div>
             </div>
 
@@ -263,8 +263,8 @@ function App() {
                   </label>
                   <input type="text" name="other_education" className="flex-1 px-4 py-2.5 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797]" value={studentFormData.other_education} onChange={handleStudentChange} placeholder="ระบุระดับชั้น" />
                 </div>
-                {studentErrors.education_level && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.education_level}</div>}
-                {studentErrors.other_education && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.other_education}</div>}
+                {studentErrors.education_level && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.education_level}</div>}
+                {studentErrors.other_education && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.other_education}</div>}
               </div>
             </div>
 
@@ -273,7 +273,7 @@ function App() {
               <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">โรงเรียน :</label>
               <div className="flex-1 min-w-[250px] flex flex-col">
                 <input type="text" name="school_name" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={studentFormData.school_name} onChange={handleStudentChange} />
-                {studentErrors.school_name && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.school_name}</div>}
+                {studentErrors.school_name && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.school_name}</div>}
               </div>
             </div>
 
@@ -289,7 +289,7 @@ function App() {
                     </option>
                   ))}
                 </select>
-                {studentErrors.province && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.province}</div>}
+                {studentErrors.province && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.province}</div>}
               </div>
             </div>
 
@@ -315,7 +315,7 @@ function App() {
                 <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
                   <input type="radio" name="program_interest" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ไม่แน่ใจ" checked={studentFormData.program_interest === 'ไม่แน่ใจ'} onChange={handleStudentChange} /> ไม่แน่ใจ
                 </label>
-                {studentErrors.program_interest && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.program_interest}</div>}
+                {studentErrors.program_interest && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.program_interest}</div>}
               </div>
             </div>
 
@@ -329,7 +329,7 @@ function App() {
                 <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
                   <input type="radio" name="attended_before" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ไม่เคย" checked={studentFormData.attended_before === 'ไม่เคย'} onChange={handleStudentChange} /> ไม่เคย
                 </label>
-                {studentErrors.attended_before && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.attended_before}</div>}
+                {studentErrors.attended_before && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.attended_before}</div>}
               </div>
             </div>
 
@@ -354,7 +354,7 @@ function App() {
                   </label>
                   <input type="text" name="other_source" className="flex-1 px-4 py-2.5 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797]" value={studentFormData.other_source} onChange={handleStudentChange} placeholder="ระบุช่องทางอื่นๆ" />
                 </div>
-                {studentErrors.source_channel && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{studentErrors.source_channel}</div>}
+                {studentErrors.source_channel && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{studentErrors.source_channel}</div>}
               </div>
             </div>
 
@@ -374,7 +374,7 @@ function App() {
               <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">อีเมล :</label>
               <div className="flex-1 min-w-[250px] flex flex-col">
                 <input type="email" name="email" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={parentFormData.email} onChange={handleParentChange} />
-                {parentErrors.email && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.email}</div>}
+                {parentErrors.email && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{parentErrors.email}</div>}
               </div>
             </div>
 
@@ -391,7 +391,7 @@ function App() {
                 <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
                   <input type="radio" name="title" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="นางสาว" checked={parentFormData.title === 'นางสาว'} onChange={handleParentChange} /> นางสาว
                 </label>
-                {parentErrors.title && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.title}</div>}
+                {parentErrors.title && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{parentErrors.title}</div>}
               </div>
             </div>
 
@@ -400,7 +400,7 @@ function App() {
               <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">ชื่อจริง :</label>
               <div className="flex-1 min-w-[250px] flex flex-col">
                 <input type="text" name="firstname" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={parentFormData.firstname} onChange={handleParentChange} />
-                {parentErrors.firstname && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.firstname}</div>}
+                {parentErrors.firstname && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{parentErrors.firstname}</div>}
               </div>
             </div>
 
@@ -409,7 +409,7 @@ function App() {
               <label className="w-[160px] font-medium text-[var(--text-h)] text-[16.5px] text-left">นามสกุล :</label>
               <div className="flex-1 min-w-[250px] flex flex-col">
                 <input type="text" name="lastname" className="w-full px-[18px] py-3 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797] focus:shadow-[0_4px_12px_rgba(10,55,151,0.2)]" value={parentFormData.lastname} onChange={handleParentChange} />
-                {parentErrors.lastname && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.lastname}</div>}
+                {parentErrors.lastname && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{parentErrors.lastname}</div>}
               </div>
             </div>
 
@@ -425,7 +425,7 @@ function App() {
                     </option>
                   ))}
                 </select>
-                {parentErrors.province && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.province}</div>}
+                {parentErrors.province && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{parentErrors.province}</div>}
               </div>
             </div>
 
@@ -439,7 +439,7 @@ function App() {
                 <label className="inline-flex items-center cursor-pointer text-base text-[var(--text-h)] font-medium select-none">
                   <input type="radio" name="attended_before" className="relative w-6 h-6 rounded-full border border-[#d1d5db] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.12)] appearance-none cursor-pointer flex items-center justify-center after:content-[''] after:w-3 after:h-3 after:rounded-full after:bg-[#0A3797] after:scale-0 after:transition-transform after:duration-200 checked:after:scale-100 checked:border-[#0A3797] mr-2" value="ไม่เคย" checked={parentFormData.attended_before === 'ไม่เคย'} onChange={handleParentChange} /> ไม่เคย
                 </label>
-                {parentErrors.attended_before && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.attended_before}</div>}
+                {parentErrors.attended_before && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{parentErrors.attended_before}</div>}
               </div>
             </div>
 
@@ -464,7 +464,7 @@ function App() {
                   </label>
                   <input type="text" name="other_source" className="flex-1 px-4 py-2.5 text-base border border-[#d1d5db] rounded-[10px] bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.12)] outline-none box-border transition-all focus:border-[#0A3797]" value={parentFormData.other_source} onChange={handleParentChange} placeholder="ระบุช่องทางอื่นๆ" />
                 </div>
-                {parentErrors.source_channel && <div className="text-red-600 text-sm mt-1.5 font-medium text-left">{parentErrors.source_channel}</div>}
+                {parentErrors.source_channel && <div className="text-red-600 text-sm mt-1.5 font-medium text-left" style={{ color: 'red' }}>{parentErrors.source_channel}</div>}
               </div>
             </div>
 
