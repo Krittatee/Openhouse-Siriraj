@@ -524,7 +524,7 @@ function App() {
               </div>
             </div>
 
-            <button type="submit" className="btn-submit">ลงทะเบียน</button>
+            <button type="submit" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-3.5 px-7 text-[16.5px] font-semibold rounded-[10px] cursor-pointer w-full shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-1px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)] mt-5">ลงทะเบียน</button>
           </form>
         </div>
       )}

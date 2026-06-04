@@ -4,7 +4,7 @@ function Homepage({ onGoToLogin, onGoToRegister, onGoToDetails }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#3b6fc4] w-full p-6 select-none">
       {/* Central Card Container */}
-      <div className="w-full max-w-[420px] bg-[#D4DFFA] rounded-[32px] py-16 px-8 flex flex-col items-center gap-8 shadow-[0_8px_24px_rgba(0,0,0,0.1)]">
+      <div className="w-full max-w-[420px] bg-[#D4DFFA] rounded-[32px] py-16 px-8 flex flex-col items-center gap-8 shadow-[0_8px_24px_rgba(0,0,0,0.1)] ">
         
         {/* Button 1: เข้าสู่ระบบ */}
         <button
