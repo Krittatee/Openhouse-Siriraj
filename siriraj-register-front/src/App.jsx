@@ -3,6 +3,7 @@ import axios from 'axios';
 import { provinces } from './provinces';
 import SuccessPage from './success';
 import Homepage from './Homepage';
+import LoginPage from './Loginpage';
 
 function App() {
   // 0. State สำหรับกำหนด View หน้าเว็บ ('homepage' = หน้าหลัก, 'register' = ลงทะเบียน, 'details' = รายละเอียดงาน)
@@ -178,10 +179,15 @@ function App() {
       {/* 🔹 หน้าแรกสุด: Homepage */}
       {view === 'homepage' && (
         <Homepage
-          onGoToLogin={() => alert('ฟังก์ชันเข้าสู่ระบบกำลังพัฒนา...')}
+          onGoToLogin={() => setView('login')}
           onGoToRegister={() => setView('register')}
           onGoToDetails={() => setView('details')}
         />
+      )}
+
+      {/* 🔹 หน้าเข้าสู่ระบบ */}
+      {view === 'login' && (
+        <LoginPage onGoBack={() => setView('homepage')} />
       )}
 
       {/* 🔹 หน้าแสดงรายละเอียดกิจกรรม */}

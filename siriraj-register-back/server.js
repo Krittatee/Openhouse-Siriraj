@@ -71,6 +71,46 @@ app.post('/api/register-parent', (req, res) => {
     });
 });
 
+// 🔹 Route 3: สำหรับล็อกอิน "นักเรียน" ด้วยเบอร์โทรศัพท์
+app.post('/api/login/student', (req, res) => {
+    const { phone } = req.body;
+    if (!phone) {
+        return res.status(400).json({ success: false, message: 'กรุณากรอกเบอร์โทรศัพท์' });
+    }
+
+    const query = 'SELECT * FROM registrations WHERE phone = ? LIMIT 1';
+    db.query(query, [phone], (err, results) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ success: false, message: 'เกิดข้อผิดพลาดในการเข้าสู่ระบบ' });
+        }
+        if (results.length === 0) {
+            return res.status(404).json({ success: false, message: 'ไม่พบเบอร์โทรศัพท์นี้ในระบบลงทะเบียน' });
+        }
+        res.status(200).json({ success: true, message: 'เข้าสู่ระบบสำเร็จ!', user: results[0] });
+    });
+});
+
+// 🔹 Route 4: สำหรับล็อกอิน "ผู้ปกครอง" ด้วยอีเมล
+app.post('/api/login/parent', (req, res) => {
+    const { email } = req.body;
+    if (!email) {
+        return res.status(400).json({ success: false, message: 'กรุณากรอกอีเมล' });
+    }
+
+    const query = 'SELECT * FROM parent_registrations WHERE email = ? LIMIT 1';
+    db.query(query, [email], (err, results) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ success: false, message: 'เกิดข้อผิดพลาดในการเข้าสู่ระบบ' });
+        }
+        if (results.length === 0) {
+            return res.status(404).json({ success: false, message: 'ไม่พบอีเมลนี้ในระบบลงทะเบียน' });
+        }
+        res.status(200).json({ success: true, message: 'เข้าสู่ระบบสำเร็จ!', user: results[0] });
+    });
+});
+
 app.listen(5000, () => {
     console.log('Backend Server กำลังทำงานที่ Port 5000');
-});
+});
