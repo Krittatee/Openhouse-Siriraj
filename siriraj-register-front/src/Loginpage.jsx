@@ -75,35 +75,20 @@ function LoginPage({ onGoBack }) {
   // 🔹 ส่วนที่ 1: หน้าเลือกประเภทเข้าสู่ระบบ (นักเรียน หรือ ผู้ปกครอง)
   if (!role) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[85vh] bg-[#3b6fc4] w-full rounded-3xl p-6 shadow-2xl select-none">
-        <div className="w-full max-w-[420px] bg-[#D4DFFA] rounded-[32px] py-16 px-8 flex flex-col items-center gap-8 shadow-xl">
-          <h2 className="text-2xl font-bold text-[#0A3797] text-center mb-2">เลือกประเภทเข้าสู่ระบบ</h2>
-          
-          <button
-            type="button"
-            onClick={() => setRole('student')}
-            className="w-full max-w-[280px] bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xl font-medium py-3.5 px-6 rounded-full transition-all duration-200 shadow-md cursor-pointer border-none outline-none transform hover:scale-[1.03] active:scale-[0.98]"
-          >
-            นักเรียน 👦
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setRole('parent')}
-            className="w-full max-w-[280px] bg-[#52B742] hover:bg-[#509E44] text-white text-xl font-medium py-3.5 px-6 rounded-full transition-all duration-200 shadow-md cursor-pointer border-none outline-none transform hover:scale-[1.03] active:scale-[0.98]"
-          >
-            ผู้ปกครอง 👩‍🦰
-          </button>
-
-          <button
-            type="button"
-            onClick={onGoBack}
-            className="w-full max-w-[280px] bg-[#E942A6] hover:bg-[#d83597] text-white text-xl font-medium py-3.5 px-6 rounded-full transition-all duration-200 shadow-md cursor-pointer border-none outline-none transform hover:scale-[1.03] active:scale-[0.98] mt-4"
-          >
-            กลับสู่หน้าหลัก ⟲
-          </button>
-        </div>
-      </div>
+       <div className="text-center max-w-[480px] mx-auto my-[60px] px-5">
+              <h2 className="text-3xl font-semibold mb-10 text-[var(--text-h)]">เข้าสู่ระบบ</h2>
+              <div className="flex flex-col gap-5">
+                <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('student'); }}>นักเรียน</button>
+                <button type="button" className="bg-[#52B742] hover:bg-[#509E44] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('parent'); }}>ผู้ปกครอง</button>
+              </div>
+              <button
+                type="button"
+                className="mt-10 text-gray-500 hover:text-gray-700 underline cursor-pointer border-none bg-transparent"
+                onClick={onGoBack}
+              >
+                ย้อนกลับไปหน้าแรก
+              </button>
+            </div>
     );
   }
 
