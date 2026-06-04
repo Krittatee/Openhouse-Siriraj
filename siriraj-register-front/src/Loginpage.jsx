@@ -86,7 +86,7 @@ function LoginPage({ onGoBack }) {
                 className="mt-10 text-gray-500 hover:text-gray-700 underline cursor-pointer border-none bg-transparent"
                 onClick={onGoBack}
               >
-                ย้อนกลับไปหน้าแรก
+                กลับสู่หน้าหลัก
               </button>
             </div>
     );

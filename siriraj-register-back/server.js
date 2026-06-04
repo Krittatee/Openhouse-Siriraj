@@ -30,44 +30,72 @@ db.getConnection((err, connection) => {
 // 🔹 Route 1: สำหรับรับข้อมูล "นักศึกษา" ลงตาราง registrations
 app.post('/api/register', (req, res) => {
     const data = req.body;
-    const query = `INSERT INTO registrations 
-    (phone, title, fullname_th, fullname_en, education_level, other_education, school_name, province, program_interest, attended_before, source_channel, other_source) 
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
-    const values = [
-        data.phone, data.title, data.fullname_th, data.fullname_en,
-        data.education_level, data.other_education, data.school_name,
-        data.province, data.program_interest, data.attended_before,
-        data.source_channel, data.other_source
-    ];
-
-    db.query(query, values, (err, result) => {
-        if (err) {
-            console.error(err);
-            return res.status(500).json({ success: false, message: 'บันทึกข้อมูลนักศึกษาล้มเหลว' });
+    // ตรวจสอบก่อนว่ามีเบอร์โทรศัพท์นี้ลงทะเบียนไปแล้วหรือยัง
+    const checkQuery = 'SELECT id FROM registrations WHERE phone = ? LIMIT 1';
+    db.query(checkQuery, [data.phone], (checkErr, checkResults) => {
+        if (checkErr) {
+            console.error(checkErr);
+            return res.status(500).json({ success: false, message: 'เกิดข้อผิดพลาดในการตรวจสอบข้อมูล' });
         }
-        res.status(200).json({ success: true, message: 'ลงทะเบียนนักศึกษาสำเร็จเเล้ว!' });
+        if (checkResults.length > 0) {
+            return res.status(400).json({ success: false, message: 'เบอร์โทรศัพท์นี้ถูกใช้งานไปแล้ว' });
+        }
+
+        // หากยังไม่มีการใช้เบอร์โทรศัพท์นี้ ให้บันทึกข้อมูล
+        const query = `INSERT INTO registrations 
+        (phone, title, fullname_th, fullname_en, education_level, other_education, school_name, province, program_interest, attended_before, source_channel, other_source) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+
+        const values = [
+            data.phone, data.title, data.fullname_th, data.fullname_en,
+            data.education_level, data.other_education, data.school_name,
+            data.province, data.program_interest, data.attended_before,
+            data.source_channel, data.other_source
+        ];
+
+        db.query(query, values, (err, result) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).json({ success: false, message: 'บันทึกข้อมูลนักศึกษาล้มเหลว' });
+            }
+            res.status(200).json({ success: true, message: 'ลงทะเบียนนักศึกษาสำเร็จเเล้ว!' });
+        });
     });
 });
 
 // 🔹 Route 2: สำหรับรับข้อมูล "ผู้ปกครอง" ลงตาราง parent_registrations
 app.post('/api/register-parent', (req, res) => {
     const data = req.body;
-    const query = `INSERT INTO parent_registrations 
-    (email, title, firstname, lastname, province, attended_before, source_channel, other_source) 
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
 
-    const values = [
-        data.email, data.title, data.firstname, data.lastname,
-        data.province, data.attended_before, data.source_channel, data.other_source
-    ];
-
-    db.query(query, values, (err, result) => {
-        if (err) {
-            console.error(err);
-            return res.status(500).json({ success: false, message: 'บันทึกข้อมูลผู้ปกครองล้มเหลว' });
+    // ตรวจสอบก่อนว่ามีอีเมลนี้ลงทะเบียนไปแล้วหรือยัง
+    const checkQuery = 'SELECT id FROM parent_registrations WHERE email = ? LIMIT 1';
+    db.query(checkQuery, [data.email], (checkErr, checkResults) => {
+        if (checkErr) {
+            console.error(checkErr);
+            return res.status(500).json({ success: false, message: 'เกิดข้อผิดพลาดในการตรวจสอบข้อมูล' });
         }
-        res.status(200).json({ success: true, message: 'ลงทะเบียนผู้ปกครองสำเร็จเเล้ว!' });
+        if (checkResults.length > 0) {
+            return res.status(400).json({ success: false, message: 'อีเมลนี้ถูกใช้งานไปแล้ว' });
+        }
+
+        // หากยังไม่มีการใช้อีเมลนี้ ให้บันทึกข้อมูล
+        const query = `INSERT INTO parent_registrations 
+        (email, title, firstname, lastname, province, attended_before, source_channel, other_source) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
+
+        const values = [
+            data.email, data.title, data.firstname, data.lastname,
+            data.province, data.attended_before, data.source_channel, data.other_source
+        ];
+
+        db.query(query, values, (err, result) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).json({ success: false, message: 'บันทึกข้อมูลผู้ปกครองล้มเหลว' });
+            }
+            res.status(200).json({ success: true, message: 'ลงทะเบียนผู้ปกครองสำเร็จเเล้ว!' });
+        });
     });
 });
 
