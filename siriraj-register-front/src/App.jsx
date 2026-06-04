@@ -2,10 +2,15 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { provinces } from './provinces';
 import SuccessPage from './success';
+import Homepage from './Homepage';
 
 function App() {
+  // 0. State สำหรับกำหนด View หน้าเว็บ ('homepage' = หน้าหลัก, 'register' = ลงทะเบียน, 'details' = รายละเอียดงาน)
+  const [view, setView] = useState('homepage');
+
   // 1. State สำหรับกำหนด Role ในการลงทะเบียน (null = เลือกประเภท, 'student' = นักเรียน, 'parent' = ผู้ปกครอง)
   const [role, setRole] = useState(null);
+
 
   // 2. State สำหรับเก็บข้อมูลในฟอร์มของนักเรียน
   const [studentFormData, setStudentFormData] = useState({
@@ -170,21 +175,66 @@ function App() {
   return (
     <div className="max-w-[600px] mx-auto p-[10px] pb-48 box-border">
 
-      {/* 🔹 หน้าแรก: เลือกประเภทการลงทะเบียน */}
-      {role === null && (
-        <div className="text-center max-w-[480px] mx-auto my-[60px] px-5">
-          <h2 className="text-3xl font-semibold mb-10 text-[var(--text-h)]">ลงทะเบียนเข้าร่วมงาน</h2>
-          <div className="flex flex-col gap-5">
-            <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('student'); setStudentErrors({}); }}>นักเรียน</button>
-            <button type="button" className="bg-[#52B742] hover:bg-[#509E44] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('parent'); setParentErrors({}); }}>ผู้ปกครอง</button>
+      {/* 🔹 หน้าแรกสุด: Homepage */}
+      {view === 'homepage' && (
+        <Homepage
+          onGoToLogin={() => alert('ฟังก์ชันเข้าสู่ระบบกำลังพัฒนา...')}
+          onGoToRegister={() => setView('register')}
+          onGoToDetails={() => setView('details')}
+        />
+      )}
+
+      {/* 🔹 หน้าแสดงรายละเอียดกิจกรรม */}
+      {view === 'details' && (
+        <div className="flex flex-col items-center justify-center min-h-[85vh] bg-[#3b6fc4] w-full rounded-[32px] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.15)] text-black select-none">
+          <div className="w-full max-w-[420px] bg-white rounded-[32px] p-8 shadow-xl flex flex-col min-h-[400px]">
+            <h2 className="text-2xl font-bold text-[#0A3797] mb-6 text-center">รายละเอียดภายในงาน</h2>
+            <div className="text-base text-gray-700 leading-relaxed mb-8 flex-grow">
+              <p className="font-semibold mb-2 text-lg text-gray-900 text-center">SIRIRAJ OPEN HOUSE 2025</p>
+              <p className="mb-4 text-center text-gray-500 text-sm">เปิดบ้านคณะแพทยศาสตร์ศิริราชพยาบาล</p>
+              <ul className="list-disc pl-5 space-y-2 text-gray-600">
+                <li>แนะนำหลักสูตรการเรียนการสอนของคณะ</li>
+                <li>เยี่ยมชมและสัมผัสบรรยากาศจริงในห้องกิ๊ฟ (Gross Lab)</li>
+                <li>กิจกรรมเสวนาแนะแนวการเตรียมตัวสอบเข้าจากรุ่นพี่</li>
+                <li>สะสมแสตมป์จากบูธกิจกรรมเพื่อรับเกียรติบัตรอิเล็กทรอนิกส์</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onClick={() => setView('homepage')}
+              className="w-full bg-[#0A3797] hover:bg-[#082d7c] text-white py-3.5 px-6 rounded-full font-semibold transition-all duration-200 cursor-pointer border-none outline-none"
+            >
+              กลับสู่หน้าหลัก
+            </button>
           </div>
         </div>
       )}
 
-      {/* 🔹 หน้าลงทะเบียนเสร็จสิ้น */}
-      {role === 'success' && (
-        <SuccessPage onGoBack={() => setRole(null)} />
-      )}
+      {/* 🔹 ส่วนการลงทะเบียน */}
+      {view === 'register' && (
+        <>
+          {/* หน้าแรก: เลือกประเภทการลงทะเบียน */}
+          {role === null && (
+            <div className="text-center max-w-[480px] mx-auto my-[60px] px-5">
+              <h2 className="text-3xl font-semibold mb-10 text-[var(--text-h)]">ลงทะเบียนเข้าร่วมงาน</h2>
+              <div className="flex flex-col gap-5">
+                <button type="button" className="bg-[#0A3797] hover:bg-[#082d7c] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('student'); setStudentErrors({}); }}>นักเรียน</button>
+                <button type="button" className="bg-[#52B742] hover:bg-[#509E44] text-white border-none py-4 px-8 text-lg font-semibold rounded-xl cursor-pointer shadow-[0_4px_12px_rgba(10,55,151,0.2)] transition-all hover:translate-y-[-2px] hover:shadow-[0_6px_16px_rgba(10,55,151,0.3)]" onClick={() => { setRole('parent'); setParentErrors({}); }}>ผู้ปกครอง</button>
+              </div>
+              <button
+                type="button"
+                className="mt-10 text-gray-500 hover:text-gray-700 underline cursor-pointer border-none bg-transparent"
+                onClick={() => setView('homepage')}
+              >
+                ย้อนกลับไปหน้าแรก
+              </button>
+            </div>
+          )}
+
+          {/* หน้าลงทะเบียนเสร็จสิ้น */}
+          {role === 'success' && (
+            <SuccessPage onGoBack={() => { setRole(null); setView('homepage'); }} />
+          )}
 
       {/* 🔹 ฟอร์มสำหรับนักเรียน */}
       {role === 'student' && (
@@ -471,6 +521,8 @@ function App() {
             <button type="submit" className="btn-submit">ลงทะเบียน</button>
           </form>
         </div>
+      )}
+      </>
       )}
 
     </div>
